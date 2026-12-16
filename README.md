@@ -140,6 +140,9 @@ transaction = {
 run(BUDGET, transaction)
 ```
 
+>[!NOTE]
+> Check below for apple shortcut setup
+
 ### Reset dynamic expense categories, and charge log
 
 Zeros out **Expense Amount** for every category between the `dynamic` and `Misc` rows (useful at the start of a new budget period) as well as the charge log:
@@ -179,10 +182,35 @@ Appends a new charge hash to charges, this contians the full transaction hash wi
 Called inside updater, can be removed if not wanted. This depends on a charges column being present. Also in reset where you can 
 clear out all charges when you reset your dynamic spend.
 
+## Apple shortcut flow
+Main budget flow
+**Automation** 
+When my `card` is tapped - card needs to be in your wallet 
+- Make Dictionary `{card: Card, merchant: Merchant, amount: Amount}`
+- Set Variable for Dictionary ^
+- Run script with your app of choice that allows shortcuts with the Dictionary
+- Make sure to route to stdout and capture as string
+
+**Shortcut**
+Update
+- Use Ask method to get input for merchat as Text & sat var
+- Use Ask method for amount as Number & set var
+- Set Dictionary for card for the expected input `{mode: "manual", merchant: Merchant, amount: Amount}`
+- set var for Dictionary
+- run (update budget) with your app of choice 
+
+Clear (saves alot of time but BE CAREFUL)
+- Run script (Clear)
+- Print output to know if it succeded
+
+Savings
+- Run savings script
+- print output so you know what your saving
+- Option to have Siri be able to tell you when prompted
+
+
 ## TODO
 
 - make google sheet prettier
 - update unittest to test more regex cases for real world merchant name data
 - explore gspread.find() to attempt to clear index dependencies - works better switch up helper methods to use this.
-- contiue live testing, name does not seem to be `User_name` so far
-- check concurrent user issues
